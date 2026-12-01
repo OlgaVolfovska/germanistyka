@@ -284,14 +284,15 @@ cursor:pointer;
 
 .conference-photos {
     display: flex;
+    flex-direction: row;
     gap: 20px;
-    flex-wrap: wrap;
     margin: 25px 0;
 }
 
 .conference-photos img {
-    width: 48%;
+    width: calc(50% - 10px;
     height: 350px;
-    object-fit: contain;
+    object-fit: cover;
+    display: block;
     border-radius: 8px;
 }
