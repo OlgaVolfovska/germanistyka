@@ -291,7 +291,7 @@ cursor:pointer;
 
 .conference-photos img {
     width: 48%;
-    height: auto;
-    object-fit: cover;
+    height: 350px;
+    object-fit: contain;
     border-radius: 8px;
 }
