@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frohe Weihnachten · Веселих свят</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--nacht:#10254a;--schnee:#f3f7ff;--stroh:#e9bd57;--rot:#c3303a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--nacht);color:var(--schnee);font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;line-height:1.5;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.band{height:24px;background:
+ conic-gradient(from 45deg at 50% 50%,var(--rot) 25%,#0000 0 50%,var(--rot) 0 75%,#0000 0) 0 0/24px 24px,var(--schnee)}
+main{max-width:56rem;margin:auto;padding:1.5rem 1.2rem 3rem}
+svg{width:min(330px,80%);height:auto}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.1;color:var(--stroh);margin:.5rem 0 1.5rem}
+.texte{display:flex;flex-wrap:wrap;gap:2rem}
+.texte section{flex:1 1 18rem}
+h2{font-size:1.6rem;margin-bottom:.5rem}
+p{margin-bottom:.8rem}
+.gruss{margin-top:1.5rem;font-style:italic}
+.stern{transform-origin:150px 55px;animation:leuchten 3s ease-in-out infinite}
+.flamme{transform-origin:238px 286px;animation:flackern .9s ease-in-out infinite alternate}
+@keyframes leuchten{50%{transform:scale(1.12);filter:drop-shadow(0 0 14px #ffe28a)}}
+@keyframes flackern{to{transform:scale(.85,1.15) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.stern,.flamme{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="schneefall" aria-hidden="true"></canvas>
+<div class="band"></div>
+<main>
+<svg viewBox="0 0 300 350" role="img" aria-label="Weihnachtsstern über einem Didukh mit brennender Kerze">
+  <g class="stern" fill="#ffd66b">
+    <path d="M150 10 L158 46 L195 55 L158 64 L150 100 L142 64 L105 55 L142 46Z"/>
+    <path d="M178 27 L162 55 L178 83 L150 67 L122 83 L138 55 L122 27 L150 43Z"/>
+  </g>
+  <!-- Didukh: Garbe aus Ähren -->
+  <g id="didukh" stroke="#e9bd57" stroke-width="3" fill="none" stroke-linecap="round"></g>
+  <path d="M122 263 Q150 275 178 263 L180 281 Q150 293 120 281Z" fill="#c3303a"/>
+  <rect x="230" y="292" width="16" height="42" rx="3" fill="#f3f7ff"/>
+  <path class="flamme" d="M238 263 Q250 280 238 290 Q226 280 238 263Z" fill="#ffb13b"/>
+  <path d="M40 336 H260" stroke="#f3f7ff" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
+<h1>Frohe Weihnachten!<br><span lang="uk">Христос народився!</span></h1>
+
+<div class="texte">
+  <section>
+    <h2>Liebe Kolleginnen und Kollegen,</h2>
+    <p>zum Weihnachtsfest wünschen wir Ihnen von Herzen Wärme, Gesundheit und stille, helle Stunden im Kreis Ihrer Lieben.</p>
+    <p>Wir danken Ihnen für alles, was Sie für die deutsche Sprache und die Germanistik in der Ukraine leisten – auch und gerade in schweren Zeiten.</p>
+    <p>Möge das neue Jahr 2027 uns Frieden bringen, neue Ideen, gute Begegnungen und Freude an der gemeinsamen Arbeit.</p>
+  </section>
+  <section lang="uk">
+    <h2>Шановні колеги!</h2>
+    <p>Щиро вітаємо вас із Різдвом Христовим! Бажаємо вам тепла, міцного здоров’я та тихих, світлих годин у колі рідних.</p>
+    <p>Дякуємо за все, що ви робите для німецької мови та германістики в Україні, особливо в такі важкі часи.</p>
+    <p>Нехай новий 2027 рік принесе нам мир, нові ідеї, добрі зустрічі та радість від спільної праці.</p>
+  </section>
+</div>
+
+<p class="gruss">Mit herzlichen Grüßen an alle Mitglieder des Ukrainischen Hochschulgermanistenverbandes</p>
+</main>
+<div class="band"></div>
+
+<script>
+// Ähren des Didukh zeichnen
+const NS = "http://www.w3.org/2000/svg", didukh = document.getElementById("didukh");
+function form(typ, werte) {
+  const e = document.createElementNS(NS, typ);
+  for (const k in werte) e.setAttribute(k, werte[k]);
+  didukh.appendChild(e);
+}
+for (let i = -5; i <= 5; i++) {
+  const x = 150 + i * 17, y = 125 + Math.abs(i) * 9;
+  form("path", {d: `M${150 - i * 7} 334 L${150 + i * 2} 272 Q${150 + i * 6} 205 ${x} ${y}`});
+  for (let k = 0; k < 4; k++)
+    for (const s of [-1, 1])
+      form("path", {d: `M${x} ${y + k * 9} l${s * 7} -10`});
+}
+
+// Schneefall
+const c = document.getElementById("schneefall"), g = c.getContext("2d");
+function groesse() { c.width = innerWidth; c.height = innerHeight; }
+addEventListener("resize", groesse); groesse();
+const flocken = Array.from({length: 120}, () => ({x: Math.random(), y: Math.random(), r: Math.random() * 2.5 + .7}));
+const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function schneien(t = 0) {
+  g.clearRect(0, 0, c.width, c.height);
+  g.fillStyle = "rgba(255,255,255,.7)";
+  for (const f of flocken) {
+    f.y = (f.y + f.r * .00045) % 1;
+    g.beginPath();
+    g.arc(f.x * c.width + Math.sin(t / 1200 + f.r * 9) * 12, f.y * c.height, f.r, 0, 7);
+    g.fill();
+  }
+  if (!ruhig) requestAnimationFrame(schneien);
+}
+schneien();
+</script>
+</body>
+</html>
