@@ -47,10 +47,24 @@
 
 </section>
 
-<iframe src="Weihnachtsgruß.html" title="Різдвяне привітання"
-        style="display:block; width:100%; height:1200px; border:0;"
-        onload="const f=this, fit=()=>f.style.height=f.contentDocument.body.scrollHeight+'px'; fit(); window.addEventListener('resize', fit);">
-</iframe>
+<div style="max-width:600px; margin:16px auto; overflow:hidden;">
+  <iframe id="karte" src="Weihnachtsgruß.html" title="Різдвяне привітання"
+          style="display:block; border:0; transform-origin:0 0;"></iframe>
+</div>
+<script>
+  const karte = document.getElementById('karte');
+  function anpassen() {
+    const s = window.innerWidth < 600 ? 0.8 : 0.6;   // менше число = менша листівка
+    karte.style.width = (100 / s) + '%';
+    karte.style.transform = 'scale(' + s + ')';
+    karte.style.height = '0';
+    const h = karte.contentDocument.body.scrollHeight;
+    karte.style.height = h + 'px';
+    karte.parentElement.style.height = (h * s) + 'px';
+  }
+  karte.addEventListener('load', anpassen);
+  window.addEventListener('resize', anpassen);
+</script>
 
 <section class="cards">
 
