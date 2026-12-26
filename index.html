@@ -47,22 +47,30 @@
 
 </section>
 
-<div style="max-width:600px; margin:16px auto; overflow:hidden;">
-  <iframe id="karte" src="Weihnachtsgruß.html" title="Різдвяне привітання"
-          style="display:block; border:0; transform-origin:0 0;"></iframe>
+<div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:16px; margin:16px;">
+
+  <div class="karte" style="flex:1 1 300px; max-width:420px; overflow:hidden;">
+    <iframe src="Weihnachtsgruß.html" title="Різдвяна листівка" style="border:0; transform-origin:0 0;"></iframe>
+  </div>
+
+  <div style="flex:1 1 300px; max-width:420px;">
+    <img src="images/Weihnachtsgruß_IDV.png" alt="Святкова листівка" style="display:block; width:100%; height:auto;">
+  </div>
+
 </div>
 <script>
-  const karte = document.getElementById('karte');
   function anpassen() {
-    const s = window.innerWidth < 600 ? 0.8 : 0.6;   // менше число = менша листівка
-    karte.style.width = (100 / s) + '%';
-    karte.style.transform = 'scale(' + s + ')';
-    karte.style.height = '0';
-    const h = karte.contentDocument.body.scrollHeight;
-    karte.style.height = h + 'px';
-    karte.parentElement.style.height = (h * s) + 'px';
+    document.querySelectorAll('.karte').forEach(box => {
+      const f = box.firstElementChild, s = box.clientWidth / 600;
+      f.style.width = '600px';
+      f.style.height = '0';
+      const h = f.contentDocument.body.scrollHeight;
+      f.style.height = h + 'px';
+      f.style.transform = 'scale(' + s + ')';
+      box.style.height = (h * s) + 'px';
+    });
   }
-  karte.addEventListener('load', anpassen);
+  window.addEventListener('load', anpassen);
   window.addEventListener('resize', anpassen);
 </script>
     
